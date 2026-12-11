@@ -52,6 +52,11 @@
     .verse-item{padding:17px 4px;border-bottom:1px solid var(--line)}
     .translation-box{background:#f8f6f0;border-left:3px solid var(--gold);padding:16px 18px;margin:10px 0 0;font:14px/1.7 Arial,sans-serif;color:#626b64}
     .translation-box strong{display:block;color:var(--green);margin-bottom:4px}
+    .translation-text{color:var(--ink);font:16px/1.85 Georgia,"Times New Roman",serif;white-space:pre-wrap}
+    .research-section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-top:12px}
+    .research-section h4{margin:0 0 7px;color:var(--green);font: bold 14px Arial,sans-serif}
+    .research-section p{margin:0;color:#46544c;font:14px/1.8 Arial,sans-serif;white-space:pre-wrap}
+    .empty-note{color:var(--muted);font:14px/1.7 Arial,sans-serif}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:15px}
     .feature{background:#fff;border:1px solid var(--line);padding:24px;border-radius:8px}
     .feature .symbol{font-size:26px;color:#a88950}
@@ -133,7 +138,9 @@
   </main>
   <footer>© <span id="year"></span> <span>Kur'an Araştırma-Çeviri</span> — Araştırma ve çeviri çalışma sitesi</footer>
 
+  <script src="translations.js"></script>
   <script>
+    const userVerses = window.USER_VERSES || {};
     const select = document.getElementById('surahSelect');
     const ayahInput = document.getElementById('ayahNumber');
     const statusBox = document.getElementById('status');
@@ -184,14 +191,42 @@
         arabic.className='arabic';
         arabic.lang='ar';
         arabic.textContent=ayah.text;
-        const note=document.createElement('div');
-        note.className='translation-box';
-        const strong=document.createElement('strong');
-        strong.textContent='Türkçe çeviri ve araştırma notu';
-        note.appendChild(strong);
-        note.appendChild(document.createTextNode('Bu bölüm, sitenin kendi çeviri ve açıklama metinleri eklendiğinde gösterilecektir.'));
+        const key=`${surahNo}:${ayahNo}`;
+        const ownEntry=userVerses[key];
         item.appendChild(arabic);
-        item.appendChild(note);
+        const translation=document.createElement('div');
+        translation.className='translation-box';
+        const translationTitle=document.createElement('strong');
+        translationTitle.textContent='Kullanıcının Türkçe çevirisi';
+        translation.appendChild(translationTitle);
+        if(ownEntry && ownEntry.translation){
+          const translationText=document.createElement('div');
+          translationText.className='translation-text';
+          translationText.textContent=ownEntry.translation;
+          translation.appendChild(translationText);
+        }else{
+          const empty=document.createElement('div');
+          empty.className='empty-note';
+          empty.textContent='Bu ayet için henüz kullanıcı tarafından onaylanmış bir çeviri eklenmedi.';
+          translation.appendChild(empty);
+        }
+        item.appendChild(translation);
+        const addResearchSection=(title,value)=>{
+          if(!value) return;
+          const section=document.createElement('section');
+          section.className='research-section';
+          const heading=document.createElement('h4');
+          heading.textContent=title;
+          const paragraph=document.createElement('p');
+          paragraph.textContent=value;
+          section.append(heading,paragraph);
+          item.appendChild(section);
+        };
+        if(ownEntry){
+          addResearchSection('Kelime ve kök analizi',ownEntry.wordAnalysis);
+          addResearchSection('Bağlam ve açıklama',ownEntry.context);
+          addResearchSection('Araştırma notu',ownEntry.notes);
+        }
         verseList.appendChild(item);
         verseArea.style.display='block';
         statusBox.textContent='Ayet yüklendi. Arapça metin çevrim içi kaynaktan getirildi.';
