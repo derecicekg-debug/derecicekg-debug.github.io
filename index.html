@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kuran Araştırma-Çeviri: ayet, meal, kelime ve kök araştırma platformu.">
+<title>Kuran Araştırma-Çeviri</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">ق</div><div><strong>Kuran Araştırma-Çeviri</strong><small>Ayet • Meal • Kelime • Kök • Bağlam</small></div></div>
+  <nav><a href="#sureler">Sureler</a><a href="#arama">Araştır</a><a href="#hakkinda">Hakkında</a><button id="adminOpen" class="outline">İçerik yönetimi</button></nav>
+</header>
+<main>
+<section class="hero">
+  <span class="eyebrow">KUR'AN'I METİN VE DİL ÜZERİNDEN İNCELEME</span>
+  <h1>Metni araştırın.<br><em>Anlamı birlikte inceleyin.</em></h1>
+  <p>Ayetlere, meal çalışmalarına, Arapça kelimelere ve kök bağlantılarına tek noktadan ulaşın.</p>
+  <form id="searchForm" class="search"><input id="searchInput" placeholder="Sure, ayet, kelime veya kök ara..." aria-label="Arama"><button>Ara</button></form>
+  <div class="quick"><span>Örnek aramalar:</span><button data-query="Bakara 173">Bakara 173</button><button data-query="rahmet">rahmet</button><button data-query="كتب">كتب</button></div>
+</section>
+<section id="arama" class="results hidden"><div class="section-head"><div><span class="eyebrow">ARAMA</span><h2>Arama sonuçları</h2></div><button id="clearSearch" class="text-button">Temizle</button></div><div id="resultList"></div></section>
+<section id="sureler" class="section">
+  <div class="section-head"><div><span class="eyebrow">KUR'AN</span><h2>Sureler</h2><p>Sure seçerek ayetleri inceleyin.</p></div><div class="count">114 sure</div></div>
+  <div id="surahGrid" class="surah-grid"></div>
+</section>
+<section id="reader" class="reader hidden">
+  <div class="section-head"><div><span class="eyebrow" id="readerEyebrow">SURE</span><h2 id="readerTitle">Sure</h2><p id="readerDesc"></p></div><button id="backSurahs" class="outline">← Surelere dön</button></div>
+  <div id="ayahList"></div>
+</section>
+<section id="hakkinda" class="about">
+  <span class="eyebrow">PROJE YAKLAŞIMI</span><h2>Metin, dil ve bağlam bir arada.</h2>
+  <div class="about-grid">
+    <article><b>01 / Ayet</b><h3>Sure ve ayet düzeni</h3><p>Ayet metni, meal ve açıklamalar ayrı alanlarda tutulur.</p></article>
+    <article><b>02 / Dil</b><h3>Kelime ve kök</h3><p>Arapça kelimeler, kök bilgisi ve kullanım örnekleri ilişkilendirilir.</p></article>
+    <article><b>03 / Yorum</b><h3>Bağlam ve notlar</h3><p>Siyak-sibak, dilbilimsel değerlendirme ve kişisel çalışma notları sunulur.</p></article>
+  </div>
+</section>
+<footer><strong>Kuran Araştırma-Çeviri</strong><span>Çalışma sürümü · İçerikler doğrulanarak eklenecektir.</span></footer>
+</main>
+<div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="modal-card">
+  <div class="section-head"><div><span class="eyebrow">YEREL İÇERİK ARACI</span><h2 id="adminTitle">İçerik yönetimi</h2></div><button id="adminClose" class="x">×</button></div>
+  <p class="hint">Bu başlangıç sürümünde eklediğiniz kayıtlar bu tarayıcıda saklanır. İnternetteki ortak yönetim paneli için sonraki aşamada sunucu ve veritabanı kurulacaktır.</p>
+  <form id="contentForm" class="admin-form">
+   <label>Sure adı<input name="surah" required placeholder="Örn. Bakara"></label>
+   <label>Ayet numarası<input name="ayah" required type="number" min="1" placeholder="173"></label>
+   <label>Arapça metin<textarea name="arabic" dir="rtl" placeholder="Arapça ayet metni"></textarea></label>
+   <label>Türkçe meal<textarea name="translation" placeholder="Kendi mealinizi buraya yazın"></textarea></label>
+   <label>Kelime / kök incelemesi<textarea name="analysis" placeholder="Kelime, kök, kalıp ve dilbilgisi notları"></textarea></label>
+   <label>Bağlam ve açıklama<textarea name="context" placeholder="Siyak-sibak ve ayetin açıklaması"></textarea></label>
+   <button class="primary">Kaydı ekle</button>
+  </form>
+  <div class="admin-actions"><button id="exportData" class="outline">Verileri dışa aktar (JSON)</button><label class="file-button">JSON içe aktar<input id="importData" type="file" accept=".json,application/json"></label></div>
+  <p id="adminStatus" class="status" aria-live="polite"></p>
+ </div>
+</div>
+<script src="app.js"></script>
+</body></html>
